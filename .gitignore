@@ -222,3 +222,10 @@ dmypy.json
 ### clion ###
 .idea/
 cmake-build-debug/
+
+# Large point cloud artifacts
+*.las
+*.laz
+*.pcd
+*.npy
+*.npz

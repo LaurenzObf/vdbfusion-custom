@@ -1,5 +1,19 @@
 # VDBFusion: Flexible and Efficient TSDF Integration
 
+## Custom Fork Notice (LaurenzObf)
+
+This repository is a **custom fork** of the original [PRBonn/vdbfusion](https://github.com/PRBonn/vdbfusion) for deformation analysis workflows in TLS point clouds.
+
+### What is custom here?
+- Direct TSDF/SDF querying from Python (`query_sdf`) for arbitrary world points.
+- Weight-aware unknown handling in SDF queries (`min_weight`, `unknown_value`).
+- Optional half-voxel shift control during querying.
+- Voxel export helpers for analysis (`ijk + counts`, `ijk + centers`, `ijk + corners`).
+- Additional voxel hit counting grid for points-per-voxel statistics.
+
+For a concise change log and usage notes, see [CUSTOM_CHANGES.md](./CUSTOM_CHANGES.md).
+
+
 [![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=flat-square&logo=c%2B%2B&logoColor=white)](./src/vdbfusion/vdbfusion)
 [![Python](https://img.shields.io/badge/python-3670A0?style=flat-square&logo=python&logoColor=ffdd54)](src/vdbfusion/pybind)
 [![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](https://svgshare.com/i/Zhy.svg)

@@ -43,6 +43,8 @@
 #include "stl_vector_eigen.h"
 #include "vdbfusion/VDBVolume.h"
 
+#include <limits>
+
 PYBIND11_MAKE_OPAQUE(std::vector<Eigen::Vector3d>);
 PYBIND11_MAKE_OPAQUE(std::vector<Eigen::Vector3i>);
 
@@ -140,12 +142,31 @@ PYBIND11_MODULE(vdbfusion_pybind, m) {
             "sdf"_a, "ijk"_a)
         .def("_extract_triangle_mesh", &VDBVolume::ExtractTriangleMesh, "fill_holes"_a,
              "min_weight"_a)
+        .def("_query_sdf", &VDBVolume::QuerySDF,
+            "points_world"_a,
+            "min_weight"_a = 0.0f,
+            "unknown_value"_a = std::numeric_limits<float>::quiet_NaN(),
+            "apply_half_voxel_shift"_a = true)
         .def(
             "_extract_vdb_grids",
             [](const VDBVolume& self, const std::string& filename) {
                 openvdb::io::File(filename).write({self.tsdf_, self.weights_});
             },
             "filename"_a)
+        .def("export_voxels_ijk_counts",
+            &vdbfusion::VDBVolume::ExportVoxelsIJKAndCounts,
+            py::arg("min_weight") = 0.0f,
+            py::arg("only_active") = true)
+
+        .def("export_voxels_ijk_centers",
+            &vdbfusion::VDBVolume::ExportVoxelsIJKAndCenters,
+            py::arg("min_weight") = 0.0f,
+            py::arg("only_active") = true)
+
+        .def("export_voxels_ijk_corners",
+            &vdbfusion::VDBVolume::ExportVoxelsIJKAndCorners,
+            py::arg("min_weight") = 0.0f,
+            py::arg("only_active") = true)
 #ifndef PYOPENVDB_SUPPORT
         .def_property_readonly_static("PYOPENVDB_SUPPORT_ENABLED", [](py::object) { return false; })
 #else

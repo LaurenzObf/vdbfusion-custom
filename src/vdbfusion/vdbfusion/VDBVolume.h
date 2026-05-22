@@ -25,10 +25,12 @@
 #pragma once
 
 #include <openvdb/openvdb.h>
-
 #include <Eigen/Core>
+#include <Eigen/Dense>
 #include <functional>
 #include <tuple>
+#include <vector>
+#include <limits>
 
 namespace vdbfusion {
 
@@ -69,10 +71,29 @@ public:
     [[nodiscard]] std::tuple<std::vector<Eigen::Vector3d>, std::vector<Eigen::Vector3i>>
     ExtractTriangleMesh(bool fill_holes = true, float min_weight = 0.5) const;
 
+    //Eigen::VectorXf QuerySDF(const Eigen::MatrixXd& points_world, float min_weight = 0.0f, float unknown_value = std::numeric_limits<float>::quiet_NaN()) const;
+
+    Eigen::VectorXf QuerySDF(const Eigen::MatrixXd& points_world, float min_weight = 0.0f,
+                         float unknown_value = std::numeric_limits<float>::quiet_NaN(),
+                         bool apply_half_voxel_shift = true) const;
+
+    [[nodiscard]] std::tuple<Eigen::MatrixXi, Eigen::VectorXi>
+    ExportVoxelsIJKAndCounts(float min_weight = 0.0f, bool only_active = true) const;
+
+    [[nodiscard]] std::tuple<Eigen::MatrixXi, Eigen::MatrixXd>
+    ExportVoxelsIJKAndCenters(float min_weight = 0.0f, bool only_active = true) const;
+
+    [[nodiscard]] std::tuple<Eigen::MatrixXi, Eigen::MatrixXd>
+    ExportVoxelsIJKAndCorners(float min_weight = 0.0f, bool only_active = true) const;
+
+
+
 public:
     /// OpenVDB Grids modeling the signed distance field and the weight grid
     openvdb::FloatGrid::Ptr tsdf_;
     openvdb::FloatGrid::Ptr weights_;
+
+    openvdb::Int32Grid::Ptr counts_;
 
     /// VDBVolume public properties
     float voxel_size_;

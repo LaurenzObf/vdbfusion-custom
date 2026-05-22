@@ -168,3 +168,20 @@ class VDBVolume:
         This function is ideal to cleanup the TSDF grid:D(x) before exporting it.
         """
         return self._volume._prune(min_weight)
+       
+    def query_sdf(self, points_world, min_weight: float = 0.0, unknown_value: float = float("nan"), apply_half_voxel_shift: bool = True):
+        points_world = np.asarray(points_world, dtype=np.float64)
+        return self._volume._query_sdf(points_world, min_weight, unknown_value, apply_half_voxel_shift)
+    
+    def export_voxels_ijk_counts(self, min_weight: float = 0.0, only_active: bool = True):
+        ijk, counts = self._volume.export_voxels_ijk_counts(min_weight, only_active)
+        return np.asarray(ijk), np.asarray(counts)
+
+    def export_voxels_ijk_centers(self, min_weight: float = 0.0, only_active: bool = True):
+        ijk, centers = self._volume.export_voxels_ijk_centers(min_weight, only_active)
+        return np.asarray(ijk), np.asarray(centers)
+
+    def export_voxels_ijk_corners(self, min_weight: float = 0.0, only_active: bool = True):
+        ijk, corners = self._volume.export_voxels_ijk_corners(min_weight, only_active)
+        return np.asarray(ijk), np.asarray(corners)
+
